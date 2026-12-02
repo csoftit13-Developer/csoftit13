@@ -1,0 +1,21 @@
+{
+  "name": "CSoft IT Solutions",
+  "short_name": "CSoft IT",
+  "description": "Turning Ideas into Digital Solutions. Software Development, Web Applications, AI Integration & Digital Solutions by Balwant Kaur Sundarani.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/assets/favicons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <rect width="960" height="640" rx="24" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="10 8"/>
+  <rect x="48" y="48" width="864" height="544" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="330" y="110" width="300" height="36" rx="18" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="480" y="133" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#2563EB">CERTIFICATE PLACEHOLDER</text>
+  <text x="480" y="230" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#0B1F3A">Certificate of Appreciation</text>
+  <text x="480" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#2563EB">LearningPlex LMS Development &amp; Launch</text>
+  <text x="480" y="328" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="500" fill="#64748B">Issuing Organization: GSFC University  •  Date: September 3, 2026</text>
+  <rect x="180" y="380" width="600" height="112" rx="14" fill="#F4F7FA" stroke="#E2E8F0"/>
+  <text x="480" y="428" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1F3A">Official Certificate Scan Not Yet Uploaded</text>
+  <text x="480" y="456" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#64748B">Master Admin can upload and publish the authentic certificate image from /admin/certificates</text>
+</svg>

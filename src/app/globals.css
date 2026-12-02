@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* STRICT LIGHT THEME ONLY — NON-NEGOTIABLE */
+:root {
+  color-scheme: light only;
+  --bg-main: #ffffff;
+  --bg-secondary: #f4f7fa;
+  --bg-soft: #eff6ff;
+  --bg-card: #ffffff;
+  --text-main: #0b1f3a;
+  --text-secondary: #64748b;
+  --brand-blue: #2563eb;
+  --accent-cyan: #00d4ff;
+  --border-light: #e2e8f0;
+  --admin-bg: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light only !important;
+  background-color: #ffffff !important;
+  color: #0b1f3a !important;
+}
+
+body {
+  background-color: #ffffff !important;
+  color: #0b1f3a !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .bg-grid-light {
+    background-image: linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* Subtle polished animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s ease-out both;
+}

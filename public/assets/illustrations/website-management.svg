@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="24" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="2"/>
+  <g stroke="#E2E8F0" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="105" x2="640" y2="105"/>
+    <line x1="0" y1="210" x2="640" y2="210"/>
+    <line x1="0" y1="315" x2="640" y2="315"/>
+    <line x1="160" y1="0" x2="160" y2="420"/>
+    <line x1="320" y1="0" x2="320" y2="420"/>
+    <line x1="480" y1="0" x2="480" y2="420"/>
+  </g>
+  
+        <path d="M320 56 L432 100 V184 C432 248, 384 294, 320 314 C256 294, 208 248, 208 184 V100 Z"
+              fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+        <path d="M320 78 L410 114 V182 C410 234, 372 272, 320 290 C268 272, 230 234, 230 182 V114 Z"
+              fill="#EFF6FF"/>
+        <path d="M282 184 L308 210 L362 152" fill="none" stroke="#2563EB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      
+  <rect x="32" y="344" width="576" height="52" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="58" cy="370" r="8" fill="#2563EB"/>
+  <circle cx="58" cy="370" r="3.5" fill="#00D4FF"/>
+  <text x="80" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0B1F3A">Website Management &amp; Care</text>
+  <text x="80" y="385" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#64748B">Updates, Backups, Security, Monitoring &amp; Support</text>
+</svg>

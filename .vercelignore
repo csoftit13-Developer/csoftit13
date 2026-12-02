@@ -1,0 +1,9 @@
+.tools
+node_modules
+.next
+.env
+.env.local
+.env*.local
+backups
+storage/uploads/*
+!storage/uploads/.gitkeep

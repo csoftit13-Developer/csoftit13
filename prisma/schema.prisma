@@ -1,0 +1,368 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model MasterAdmin {
+  id               String             @id @default(cuid())
+  email            String             @unique
+  username         String             @unique
+  displayName      String             @default("Balwant Kaur Sundarani")
+  passwordHash     String
+  sessionVersion   Int                @default(1)
+  failedLoginCount Int                @default(0)
+  lockedUntil      DateTime?
+  lastLoginAt      DateTime?
+  lastLoginIp      String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  activityLogs     AdminActivityLog[]
+}
+
+model WebsiteSettings {
+  id                String   @id @default("default")
+  siteTitle         String
+  brandName         String
+  taglinePrimary    String
+  taglineSecondary  String
+  siteDescription   String
+  logoUrl           String
+  logoCompactUrl    String
+  logoIconUrl       String
+  faviconUrl        String
+  ogImageUrl        String
+  contactEmail      String
+  linkedinUrl       String
+  footerDescription String
+  copyrightText     String
+  privacyPolicyText String   @db.Text
+  termsText         String   @db.Text
+  activeTheme       String   @default("light")
+  updatedAt         DateTime @updatedAt
+}
+
+model HomepageContent {
+  id                      String   @id @default("default")
+  heroHeadline            String
+  heroSubheadline         String   @db.Text
+  heroSupportingText      String   @db.Text
+  heroPrimaryCtaLabel     String
+  heroPrimaryCtaUrl       String
+  heroSecondaryCtaLabel   String
+  heroSecondaryCtaUrl     String
+  heroTertiaryCtaLabel    String
+  heroTertiaryCtaUrl      String
+  heroImageUrl            String
+  introTitle              String
+  introBody               String   @db.Text
+  servicesSectionTitle    String
+  servicesSectionSubtitle String   @db.Text
+  featuredSectionTitle    String
+  featuredSectionSubtitle String   @db.Text
+  portfolioSectionTitle   String
+  portfolioSectionSubtitle String  @db.Text
+  experienceSectionTitle  String
+  skillsSectionTitle      String
+  recognitionSectionTitle String
+  websiteMgmtTitle        String
+  websiteMgmtSubtitle     String   @db.Text
+  contactCtaTitle         String
+  contactCtaSubtitle      String   @db.Text
+  contactCtaButtonLabel   String
+  sectionConfig           Json
+  updatedAt               DateTime @updatedAt
+}
+
+model AboutContent {
+  id                     String   @id @default("default")
+  title                  String
+  subtitle               String
+  summary                String   @db.Text
+  biography              String   @db.Text
+  technicalJourney       String   @db.Text
+  developmentPhilosophy  String   @db.Text
+  problemSolvingApproach String   @db.Text
+  currentRoleTitle       String
+  currentRoleOrg         String
+  currentRoleSummary     String   @db.Text
+  profileImageUrl        String
+  highlights             Json
+  updatedAt              DateTime @updatedAt
+}
+
+model WebsiteManagementContent {
+  id                  String   @id @default("default")
+  heroTitle           String
+  heroSubtitle        String   @db.Text
+  overviewTitle       String
+  overviewBody        String   @db.Text
+  processSteps        Json
+  supportFeatures     Json
+  maintenanceWorkflow Json
+  faqs                Json
+  ctaTitle            String
+  ctaSubtitle         String   @db.Text
+  updatedAt           DateTime @updatedAt
+}
+
+model Service {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  shortDescription String   @db.Text
+  fullDescription  String   @db.Text
+  iconName         String
+  illustrationUrl  String   @default("")
+  benefits         Json
+  technologies     Json
+  ctaLabel         String   @default("Request Consultation")
+  ctaUrl           String   @default("/contact")
+  isFeatured       Boolean  @default(false)
+  isPublished      Boolean  @default(true)
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model ProjectCategory {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  sortOrder Int       @default(0)
+  projects  Project[]
+}
+
+model Project {
+  id                     String           @id @default(cuid())
+  slug                   String           @unique
+  title                  String
+  shortDescription       String           @db.Text
+  fullDescription        String           @db.Text
+  overview               String           @default("") @db.Text
+  purpose                String           @default("") @db.Text
+  academicContext        String           @default("") @db.Text
+  implementationOverview String           @default("") @db.Text
+  roleAndContribution    String           @default("") @db.Text
+  timelineLabel          String           @default("")
+  launchDate             String           @default("")
+  status                 String           @default("Completed")
+  isFeatured             Boolean          @default(false)
+  isPublished            Boolean          @default(true)
+  officialPageUrl        String           @default("")
+  liveUrl                String           @default("")
+  coverImageUrl          String           @default("")
+  technologies           Json
+  sortOrder              Int              @default(0)
+  categoryId             String
+  category               ProjectCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images                 ProjectImage[]
+  createdAt              DateTime         @default(now())
+  updatedAt              DateTime         @updatedAt
+
+  @@index([isPublished, isFeatured, sortOrder])
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  imageUrl  String
+  caption   String  @default("")
+  altText   String  @default("")
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+}
+
+model Experience {
+  id               String   @id @default(cuid())
+  company          String
+  role             String
+  location         String   @default("")
+  durationLabel    String
+  isCurrent        Boolean  @default(false)
+  description      String   @db.Text
+  responsibilities Json
+  technologies     Json
+  isPublished      Boolean  @default(true)
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model SkillCategory {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  iconName    String   @default("Code2")
+  description String   @default("")
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  skills      Skill[]
+}
+
+model Skill {
+  id          String        @id @default(cuid())
+  name        String
+  iconName    String        @default("CheckCircle2")
+  categoryId  String
+  category    SkillCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  sortOrder   Int           @default(0)
+  isPublished Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([categoryId, isPublished, sortOrder])
+}
+
+model Education {
+  id          String   @id @default(cuid())
+  degree      String
+  institution String
+  location    String   @default("")
+  yearLabel   String
+  recognition String   @default("")
+  highlights  String   @default("") @db.Text
+  isPublished Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Certificate {
+  id            String   @id @default(cuid())
+  title         String
+  issuer        String
+  issueDate     String
+  description   String   @db.Text
+  imageUrl      String   @default("")
+  fileUrl       String   @default("")
+  isPlaceholder Boolean  @default(true)
+  isPublished   Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model Testimonial {
+  id           String   @id @default(cuid())
+  authorName   String
+  authorRole   String
+  organization String   @default("")
+  quote        String   @db.Text
+  isPublished  Boolean  @default(false)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model ContactEnquiry {
+  id                String   @id @default(cuid())
+  name              String
+  email             String
+  phone             String   @default("")
+  subject           String
+  serviceInterested String   @default("")
+  message           String   @db.Text
+  status            String   @default("unread")
+  adminNotes        String   @default("") @db.Text
+  ipHash            String   @default("")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model Media {
+  id           String   @id @default(cuid())
+  filename     String   @unique
+  originalName String
+  url          String
+  mimeType     String
+  sizeBytes    Int
+  data         Bytes?
+  category     String   @default("general")
+  altText      String   @default("")
+  title        String   @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([category, createdAt])
+}
+
+model SEOSettings {
+  id              String   @id @default(cuid())
+  pageKey         String   @unique
+  pageTitle       String
+  metaDescription String   @db.Text
+  keywords        String   @default("")
+  canonicalUrl    String   @default("")
+  ogTitle         String   @default("")
+  ogDescription   String   @default("") @db.Text
+  ogImageUrl      String   @default("")
+  noIndex         Boolean  @default(false)
+  updatedAt       DateTime @updatedAt
+}
+
+model NavigationItem {
+  id          String  @id @default(cuid())
+  label       String
+  href        String
+  location    String  @default("header")
+  isExternal  Boolean @default(false)
+  isPublished Boolean @default(true)
+  sortOrder   Int     @default(0)
+
+  @@index([location, isPublished, sortOrder])
+}
+
+model SocialLink {
+  id          String  @id @default(cuid())
+  platform    String
+  label       String
+  url         String
+  iconName    String  @default("Link2")
+  isPublished Boolean @default(true)
+  sortOrder   Int     @default(0)
+
+  @@index([isPublished, sortOrder])
+}
+
+model AdminActivityLog {
+  id         String      @id @default(cuid())
+  adminId    String
+  admin      MasterAdmin @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  action     String
+  entityType String      @default("")
+  entityId   String      @default("")
+  details    String      @default("") @db.Text
+  ipAddress  String      @default("")
+  userAgent  String      @default("")
+  createdAt  DateTime    @default(now())
+
+  @@index([createdAt])
+}
+
+model LoginAttempt {
+  id         String   @id @default(cuid())
+  ipAddress  String
+  identifier String
+  success    Boolean
+  createdAt  DateTime @default(now())
+
+  @@index([ipAddress, createdAt])
+}

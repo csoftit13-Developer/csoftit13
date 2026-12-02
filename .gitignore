@@ -1,0 +1,32 @@
+# Dependencies & portable tools
+/node_modules
+/.tools
+/.pnp
+.pnp.*
+
+# Next.js build
+/.next/
+/out/
+
+# Environment & secrets
+.env
+.env.local
+.env*.local
+
+# Vercel link metadata
+.vercel
+
+# Database backups & runtime uploads
+/backups/*.json
+/backups/*.sql
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
