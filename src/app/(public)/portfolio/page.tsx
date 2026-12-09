@@ -1,8 +1,8 @@
-import { PortfolioFilterGrid } from "@/components/PortfolioFilterGrid";
+﻿import { PortfolioFilterGrid } from "@/components/PortfolioFilterGrid";
 import { getPortfolioData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata() {
   return buildPageMetadata("portfolio", {

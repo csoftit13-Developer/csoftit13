@@ -1,11 +1,11 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { DynamicIcon } from "@/components/DynamicIcon";
 import { getServicesData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 import { sanitizeSafeUrl } from "@/lib/url";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata() {
   return buildPageMetadata("services", {
@@ -30,7 +30,7 @@ export default async function ServicesPage() {
             Software, Web &amp; Digital Solutions Services
           </h1>
           <p className="text-lg text-[#64748B] leading-relaxed">
-            Practical, reliable engineering services tailored for institutions, businesses, and growing digital initiatives — built with clean code, structured databases, and ongoing maintainability.
+            Practical, reliable engineering services tailored for institutions, businesses, and growing digital initiatives â€” built with clean code, structured databases, and ongoing maintainability.
           </p>
         </div>
       </section>

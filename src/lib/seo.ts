@@ -1,15 +1,26 @@
+import { cache } from "react";
 import type { Metadata } from "next";
-import { unstable_noStore as noStore } from "next/cache";
+import { unstable_cache } from "next/cache";
 import { prisma } from "./prisma";
+import { getWebsiteSettings } from "./cms";
+
+const getSeoForPage = cache(
+  unstable_cache(
+    async (pageKey: string) => {
+      return prisma.sEOSettings.findUnique({ where: { pageKey } }).catch(() => null);
+    },
+    ["cms-seo-by-page"],
+    { revalidate: 300, tags: ["cms"] }
+  )
+);
 
 export async function buildPageMetadata(
   pageKey: string,
   fallback: { title: string; description: string; path?: string }
 ): Promise<Metadata> {
-  noStore();
   const [seo, settings] = await Promise.all([
-    prisma.sEOSettings.findUnique({ where: { pageKey } }).catch(() => null),
-    prisma.websiteSettings.findUnique({ where: { id: "default" } }).catch(() => null),
+    getSeoForPage(pageKey),
+    getWebsiteSettings().catch(() => null),
   ]);
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";

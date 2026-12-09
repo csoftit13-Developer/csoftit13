@@ -17,7 +17,7 @@ import {
 } from "@/lib/cms";
 import { sanitizeSafeUrl } from "@/lib/url";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

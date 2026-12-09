@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedAdmin, logAdminActivity, requireAdminMutation } from "@/lib/auth";
 import {
@@ -50,6 +51,8 @@ export async function POST(
       details: `Created item in ${resource}`,
       req,
     });
+    revalidateTag("cms");
+    revalidatePath("/", "layout");
     return NextResponse.json({ ok: true, data: item }, { status: 201 });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to create item.";
@@ -90,6 +93,8 @@ export async function PUT(
       details: `Updated ${resource} configuration`,
       req,
     });
+    revalidateTag("cms");
+    revalidatePath("/", "layout");
     return NextResponse.json({ ok: true, data: updated });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to update settings.";

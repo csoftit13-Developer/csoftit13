@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { logAdminActivity, requireAdminMutation } from "@/lib/auth";
 import {
@@ -31,6 +32,8 @@ export async function PATCH(
       details: `Updated ${resource} record ${id}`,
       req,
     });
+    revalidateTag("cms");
+    revalidatePath("/", "layout");
     return NextResponse.json({ ok: true, data: updated });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to update item.";
@@ -62,6 +65,8 @@ export async function DELETE(
       details: `Deleted ${resource} record ${id}`,
       req,
     });
+    revalidateTag("cms");
+    revalidatePath("/", "layout");
     return NextResponse.json({ ok: true });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to delete item.";

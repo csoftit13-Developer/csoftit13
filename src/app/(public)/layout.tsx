@@ -1,4 +1,4 @@
-import { PublicHeader } from "@/components/PublicHeader";
+﻿import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
 import {
   getNavigationItems,
@@ -7,7 +7,7 @@ import {
   getWebsiteSettings,
 } from "@/lib/cms";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function PublicLayout({
   children,
@@ -50,7 +50,7 @@ export default async function PublicLayout({
         }
         copyrightText={
           settings?.copyrightText ||
-          `© ${new Date().getFullYear()} CSoft IT Solutions — Balwant Kaur Sundarani.`
+          `Â© ${new Date().getFullYear()} CSoft IT Solutions â€” Balwant Kaur Sundarani.`
         }
         footerNav={footerNav}
         featuredServices={services}

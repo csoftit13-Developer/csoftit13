@@ -1,6 +1,6 @@
-import { getWebsiteSettings } from "@/lib/cms";
+﻿import { getWebsiteSettings } from "@/lib/cms";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata = {
   title: "Privacy Policy | CSoft IT Solutions",

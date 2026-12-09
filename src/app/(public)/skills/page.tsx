@@ -1,8 +1,8 @@
-import { DynamicIcon } from "@/components/DynamicIcon";
+﻿import { DynamicIcon } from "@/components/DynamicIcon";
 import { getSkillsData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata() {
   return buildPageMetadata("skills", {

@@ -1,8 +1,8 @@
-import { Briefcase, CheckCircle2, MapPin } from "lucide-react";
+﻿import { Briefcase, CheckCircle2, MapPin } from "lucide-react";
 import { getExperiencesData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata() {
   return buildPageMetadata("experience", {

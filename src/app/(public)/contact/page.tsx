@@ -1,10 +1,10 @@
-import { Mail, Linkedin, ShieldCheck, ArrowUpRight } from "lucide-react";
+﻿import { Mail, Linkedin, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { getServicesData, getWebsiteSettings } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 import { sanitizeSafeUrl } from "@/lib/url";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata() {
   return buildPageMetadata("contact", {
@@ -51,7 +51,7 @@ export default async function ContactPage() {
                   Direct Contact Details
                 </h2>
                 <p className="text-sm text-[#64748B] mt-1">
-                  Balwant Kaur Sundarani — Founder &amp; Lead Developer, CSoft IT Solutions
+                  Balwant Kaur Sundarani â€” Founder &amp; Lead Developer, CSoft IT Solutions
                 </p>
               </div>
 
