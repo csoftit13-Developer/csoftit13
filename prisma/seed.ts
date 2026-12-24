@@ -643,6 +643,39 @@ export async function runSeed() {
     },
   });
 
+  await prisma.project.upsert({
+    where: { slug: "prof-anjali-diwan-academic-portfolio" },
+    update: {
+      liveUrl: "https://anjali-diwan-portfolio.vercel.app",
+      officialPageUrl: "https://gsfcu.gsfcuniversity.ac.in/DCSIT/Pages/FacultyProfile.aspx?id=129",
+      status: "Live",
+      isPublished: true,
+    },
+    create: {
+      slug: "prof-anjali-diwan-academic-portfolio",
+      title: "Prof. (Dr.) Anjali Diwan — Academic & Research Portfolio + CMS",
+      shortDescription:
+        "Full-stack academic, research, patents, and IEEE leadership portfolio with a dedicated Master Admin CMS built by CSoft IT Solutions.",
+      fullDescription:
+        "A complete, strict light-theme academic and research portfolio platform engineered by CSoft IT Solutions for Prof. (Dr.) Anjali Diwan (Dean & Professor, SoICT, GSFC University). Features searchable SCI/Scopus publications, granted patents, IEEE governance timeline, honors & awards, contact enquiry management, and a PostgreSQL-backed Master Admin CMS.",
+      overview:
+        "Designed and developed to showcase 22+ years of academic leadership, 19 patents, 76+ research publications, and IEEE governance in a fast, authoritative, Dean-level Royal Indigo & Academic Gold light theme.",
+      purpose:
+        "Demonstrate CSoft IT Solutions' capability to design, build, manage, and host custom personal & academic portfolio websites with full CMS control.",
+      roleAndContribution:
+        "End-to-end design, Next.js + Prisma + PostgreSQL architecture, custom academic crest branding, CMS implementation, and Vercel + Neon deployment by CSoft IT Solutions.",
+      status: "Live",
+      isFeatured: false,
+      isPublished: true,
+      officialPageUrl: "https://gsfcu.gsfcuniversity.ac.in/DCSIT/Pages/FacultyProfile.aspx?id=129",
+      liveUrl: "https://anjali-diwan-portfolio.vercel.app",
+      coverImageUrl: "/assets/illustrations/web-development.svg",
+      technologies: ["Next.js 15", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Master Admin CMS"],
+      sortOrder: 4,
+      categoryId: categoryMap["Web Development"],
+    },
+  });
+
   // 10. Experience Timeline
   const expCount = await prisma.experience.count();
   if (expCount === 0) {

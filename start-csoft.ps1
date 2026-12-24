@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 $env:PATH = "C:\Project\.tools\node;C:\Project\.tools\pgsql\bin;$env:PATH"
-Set-Location "C:\Project"
+Set-Location "C:\Project\CsoftITWebsite"
 
 & "C:\Project\.tools\pgsql\bin\pg_ctl.exe" -D "C:\Project\.tools\pgdata" status 2>$null
 if ($LASTEXITCODE -ne 0) {

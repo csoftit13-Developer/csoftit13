@@ -13,8 +13,9 @@
 .env.local
 .env*.local
 
-# Vercel link metadata
+# Vercel link metadata & local chat export
 .vercel
+CHAT_HISTORY.md
 
 # Database backups & runtime uploads
 /backups/*.json
