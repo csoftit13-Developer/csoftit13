@@ -36,7 +36,10 @@ export async function runSeed() {
   // 2. Homepage Content
   await prisma.homepageContent.upsert({
     where: { id: "default" },
-    update: {},
+    update: {
+      portfolioSectionSubtitle:
+        "A focused collection of institutional LMS initiatives, custom academic & executive portfolio websites, and digital workflow systems.",
+    },
     create: {
       id: "default",
       heroHeadline: "Turning Ideas into Digital Solutions.",
@@ -62,7 +65,7 @@ export async function runSeed() {
         "Moodle-based Learning Management System implemented for GSFC University to power digital learning and academic course delivery.",
       portfolioSectionTitle: "Selected Portfolio Projects",
       portfolioSectionSubtitle:
-        "A focused collection of web platforms, institutional LMS initiatives, and digital workflow systems.",
+        "A focused collection of institutional LMS initiatives, custom academic & executive portfolio websites, and digital workflow systems.",
       experienceSectionTitle: "Professional Experience",
       skillsSectionTitle: "Technical Expertise & Stack",
       recognitionSectionTitle: "Recognition & Academic Credentials",
@@ -282,9 +285,9 @@ export async function runSeed() {
   const servicesData = [
     {
       slug: "web-development",
-      title: "Web Development",
+      title: "Web Development & Portfolio Websites",
       shortDescription:
-        "Custom, responsive websites and full-stack web applications engineered for performance, clarity, and reliability.",
+        "Custom, responsive websites, academic & executive portfolio platforms (with CMS), and full-stack web applications.",
       fullDescription:
         "Design and development of custom business websites, professional portfolios, institutional portals, and interactive web applications. Includes website redesigns, clean semantic HTML/CSS, responsive mobile-first layouts, and front-end/back-end performance optimization.",
       iconName: "Globe",
@@ -513,7 +516,7 @@ export async function runSeed() {
   for (const svc of servicesData) {
     await prisma.service.upsert({
       where: { slug: svc.slug },
-      update: {},
+      update: svc.slug === "web-development" ? { title: svc.title, shortDescription: svc.shortDescription } : {},
       create: { ...svc, isPublished: true },
     });
   }
