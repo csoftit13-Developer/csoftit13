@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, Briefcase, Cpu } from "lucide-react";
 import { getAboutData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
@@ -102,7 +102,7 @@ export default async function AboutPage() {
                 <span>Current Role</span>
               </div>
               <h3 className="font-display text-xl font-bold text-[#0B1F3A]">
-                {about?.currentRoleTitle || "System Analyst cum Developer â€” ITeS"}
+                {about?.currentRoleTitle || "System Analyst cum Developer — ITeS"}
               </h3>
               <p className="text-sm font-semibold text-[#2563EB]">
                 {about?.currentRoleOrg || "GSFC University"}
