@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck, Wrench } from "lucide-react";
 import { getWebsiteManagementData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";

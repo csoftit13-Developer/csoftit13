@@ -1,4 +1,4 @@
-﻿import { Award, GraduationCap, MapPin } from "lucide-react";
+import { Award, GraduationCap, MapPin } from "lucide-react";
 import { getEducationData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -50,7 +50,7 @@ export default async function EducationPage() {
                       {r.recognition}
                     </h2>
                     <p className="text-sm text-[#64748B]">
-                      {r.degree} â€” {r.institution} ({r.yearLabel})
+                      {r.degree} — {r.institution} ({r.yearLabel})
                     </p>
                   </div>
                 ))}

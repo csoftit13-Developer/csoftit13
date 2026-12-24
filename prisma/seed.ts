@@ -2,6 +2,26 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
+async function refreshCopy() {
+  const hp = await prisma.homepageContent.findUnique({ where: { id: "default" } });
+  if (!hp) return;
+  const changes: [keyof typeof hp, string, string][] = [
+    ["heroHeadline", "Turning Ideas into", "I build web applications, databases and learning platforms."],
+    ["heroSubheadline", "a software developer and technology professional", "I'm Balwant Kaur Sundarani, a System Analyst cum Developer at GSFC University. I work mainly with .NET, PHP, SQL databases and Moodle."],
+    ["heroSupportingText", "Building scalable, practical", "CSoft IT Solutions is my personal brand for this work."],
+    ["introTitle", "Engineering Reliable Software", "What I work on"],
+    ["introBody", "With over 6 years", "Web applications in .NET and PHP, database design, Moodle setup and support, and AI integrations."],
+    ["servicesSectionTitle", "Digital Solutions & Engineering", "Services"],
+    ["contactCtaTitle", "Ready to Build", "Have a website or software project in mind?"],
+    ["contactCtaButtonLabel", "Start a Conversation", "Write to me"],
+  ];
+  const data: Record<string, string> = {};
+  for (const [field, oldText, newText] of changes) {
+    if (String(hp[field] ?? "").includes(oldText)) data[field as string] = newText;
+  }
+  if (Object.keys(data).length) await prisma.homepageContent.update({ where: { id: "default" }, data });
+}
+
 export async function runSeed() {
   // 1. Website Settings
   await prisma.websiteSettings.upsert({
@@ -88,6 +108,8 @@ export async function runSeed() {
       ],
     },
   });
+
+  await refreshCopy();
 
   // 3. About Content
   await prisma.aboutContent.upsert({

@@ -1,4 +1,4 @@
-﻿import { PortfolioFilterGrid } from "@/components/PortfolioFilterGrid";
+import { PortfolioFilterGrid } from "@/components/PortfolioFilterGrid";
 import { getPortfolioData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 
