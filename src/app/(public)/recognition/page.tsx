@@ -1,4 +1,4 @@
-﻿import { Award, Calendar, Download, FileCheck2, Info } from "lucide-react";
+import { Award, Calendar, Download, FileCheck2, Info } from "lucide-react";
 import { getCertificatesData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 import { sanitizeSafeUrl } from "@/lib/url";

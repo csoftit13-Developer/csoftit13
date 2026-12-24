@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Source_Sans_3, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const plusJakarta = Source_Sans_3({
   subsets: ["latin"],
   variable: "--font-plus-jakarta",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
   display: "swap",
