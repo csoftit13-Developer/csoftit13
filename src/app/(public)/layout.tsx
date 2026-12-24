@@ -1,4 +1,4 @@
-﻿import { PublicHeader } from "@/components/PublicHeader";
+import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
 import {
   getNavigationItems,
@@ -50,7 +50,7 @@ export default async function PublicLayout({
         }
         copyrightText={
           settings?.copyrightText ||
-          `Â© ${new Date().getFullYear()} CSoft IT Solutions â€” Balwant Kaur Sundarani.`
+          `© ${new Date().getFullYear()} CSoft IT Solutions — Balwant Kaur Sundarani.`
         }
         footerNav={footerNav}
         featuredServices={services}

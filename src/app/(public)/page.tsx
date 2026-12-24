@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -22,7 +22,7 @@ export async function generateMetadata() {
   return buildPageMetadata("home", {
     title: "CSoft IT Solutions | Turning Ideas into Digital Solutions",
     description:
-      "CSoft IT Solutions â€” Personal technology brand of Balwant Kaur Sundarani specializing in web applications, software engineering, database solutions, AI integration, and LMS platforms.",
+      "CSoft IT Solutions — Personal technology brand of Balwant Kaur Sundarani specializing in web applications, software engineering, database solutions, AI integration, and LMS platforms.",
     path: "/",
   });
 }
@@ -53,9 +53,10 @@ export default async function HomePage() {
     { key: "contactCta", label: "Contact CTA", visible: true, order: 11 },
   ];
 
-  const sectionConfig: SectionConfigItem[] = Array.isArray(hp?.sectionConfig)
+  const sectionConfig: SectionConfigItem[] = (Array.isArray(hp?.sectionConfig)
     ? (hp.sectionConfig as unknown as SectionConfigItem[]).slice().sort((a, b) => a.order - b.order)
-    : defaultSections;
+    : defaultSections
+  ).filter((s) => !["techStack", "experience", "skills"].includes(s.key));
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const jsonLd = {
@@ -79,24 +80,19 @@ export default async function HomePage() {
         return (
           <section
             key="hero"
-            className="relative overflow-hidden bg-gradient-to-b from-white via-[#F4F7FA]/60 to-white border-b border-[#E2E8F0]"
+            className="bg-[#F4F7FA] border-b border-[#E2E8F0]"
           >
-            <div className="absolute inset-0 bg-grid-light opacity-50 pointer-events-none" />
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div className="lg:col-span-6 space-y-6 animate-fade-up">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold tracking-wide text-[#2563EB]">
-                    <span className="w-2 h-2 rounded-full bg-[#00D4FF]" />
-                    <span>{settings?.brandName || "CSoft IT Solutions"} â€¢ {settings?.taglineSecondary || "Design. Develop. Manage. Grow."}</span>
-                  </div>
+                <div className="lg:col-span-7 space-y-6">
 
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#0B1F3A] leading-[1.12]">
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B1F3A] leading-[1.12]">
                     {hp?.heroHeadline || "Turning Ideas into Digital Solutions."}
                   </h1>
 
                   <p className="text-lg sm:text-xl font-medium text-[#0B1F3A]/90 leading-relaxed">
                     {hp?.heroSubheadline ||
-                      "I'm Balwant Kaur Sundarani â€” a software developer and technology professional specializing in web applications, software systems, database solutions, AI integration and digital transformation."}
+                      "I'm Balwant Kaur Sundarani — a software developer and technology professional specializing in web applications, software systems, database solutions, AI integration and digital transformation."}
                   </p>
 
                   <p className="text-base text-[#64748B] leading-relaxed">
@@ -137,14 +133,22 @@ export default async function HomePage() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-6">
-                  <div className="bg-white rounded-3xl border border-[#E2E8F0] p-3 shadow-card">
-                    <img
-                      src={hp?.heroImageUrl || "/assets/illustrations/hero-digital-architecture.svg"}
-                      alt="CSoft IT Solutions Digital Systems & Software Architecture"
-                      className="w-full h-auto rounded-2xl"
-                    />
-                  </div>
+                <div className="lg:col-span-5">
+                  <h2 className="font-display text-lg font-semibold text-[#0B1F3A] mb-3">Some of my work</h2>
+                  <ul className="border-t-2 border-[#0B1F3A]">
+                    {[
+                      ["LearningPlex", "Moodle LMS for GSFC University", "/projects/learningplex"],
+                      ["Shabd Power", "Online news website", "/projects/shabd-power"],
+                      ["Document Management System", "Records, search and approvals", "/projects/document-management-system"],
+                    ].map(([name, note, href]) => (
+                      <li key={href} className="border-b border-[#CBD5E1]">
+                        <Link href={href} className="block py-5 hover:bg-white focus-visible:bg-white px-2">
+                          <span className="block font-display text-xl font-semibold text-[#0B1F3A]">{name}</span>
+                          <span className="block text-sm text-[#475569] mt-1">{note}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
@@ -155,11 +159,8 @@ export default async function HomePage() {
         return (
           <section key="intro" className="py-16 bg-white border-b border-[#E2E8F0]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F4F7FA] border border-[#E2E8F0] rounded-3xl p-8 sm:p-12">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center ">
                 <div className="lg:col-span-8 space-y-4">
-                  <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                    Professional Profile
-                  </span>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
                     {hp?.introTitle || "Engineering Reliable Software & Practical Digital Systems"}
                   </h2>
@@ -173,7 +174,7 @@ export default async function HomePage() {
                       Current Role
                     </p>
                     <p className="text-sm font-bold text-[#0B1F3A] mt-1">
-                      System Analyst cum Developer â€” ITeS
+                      System Analyst cum Developer — ITeS
                     </p>
                     <p className="text-xs text-[#2563EB] font-medium mt-0.5">
                       GSFC University
@@ -198,9 +199,6 @@ export default async function HomePage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div className="max-w-2xl space-y-3">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                    What We Deliver
-                  </span>
                   <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B1F3A]">
                     {hp?.servicesSectionTitle || "Digital Solutions & Engineering Services"}
                   </h2>
@@ -217,16 +215,13 @@ export default async function HomePage() {
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
                 {data.services.slice(0, 6).map((svc) => (
                   <div
                     key={svc.id}
-                    className="group bg-white border border-[#E2E8F0] hover:border-[#2563EB]/40 rounded-2xl p-6 shadow-card hover:shadow-cardHover transition-all flex flex-col justify-between"
+                    className="group border-t border-[#CBD5E1] py-6"
                   >
                     <div className="space-y-4">
-                      <div className="w-12 h-12 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center text-[#2563EB]">
-                        <DynamicIcon name={svc.iconName} className="w-6 h-6" />
-                      </div>
                       <h3 className="font-display text-xl font-bold text-[#0B1F3A] group-hover:text-[#2563EB] transition-colors">
                         {svc.title}
                       </h3>
@@ -234,7 +229,7 @@ export default async function HomePage() {
                         {svc.shortDescription}
                       </p>
                     </div>
-                    <div className="pt-5 mt-5 border-t border-[#E2E8F0] flex items-center justify-between">
+                    <div className="pt-3 flex">
                       <Link
                         href={`/services/${svc.slug}`}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline"
@@ -261,7 +256,7 @@ export default async function HomePage() {
                   <div className="lg:col-span-6 space-y-5">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold text-[#2563EB]">
                       <GraduationCap className="w-4 h-4" />
-                      <span>Featured Institutional Project â€¢ {fp.launchDate || "September 3, 2026"}</span>
+                      <span>Featured Institutional Project • {fp.launchDate || "September 3, 2026"}</span>
                     </div>
                     <h2 className="font-display text-3xl font-bold text-[#0B1F3A]">
                       {fp.title}
@@ -342,9 +337,6 @@ export default async function HomePage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div className="max-w-2xl space-y-3">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                    Selected Work
-                  </span>
                   <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0B1F3A]">
                     {hp?.portfolioSectionTitle || "Selected Portfolio Projects"}
                   </h2>
@@ -414,9 +406,6 @@ export default async function HomePage() {
           <section key="techStack" className="py-16 bg-[#F4F7FA] border-y border-[#E2E8F0]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                  Core Stack
-                </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
                   Technologies &amp; Platforms
                 </h2>
@@ -459,9 +448,6 @@ export default async function HomePage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div className="space-y-2">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                    Career Journey
-                  </span>
                   <h2 className="font-display text-3xl font-bold text-[#0B1F3A]">
                     {hp?.experienceSectionTitle || "Professional Experience"}
                   </h2>
@@ -506,9 +492,6 @@ export default async function HomePage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div className="space-y-2">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                    Capabilities
-                  </span>
                   <h2 className="font-display text-3xl font-bold text-[#0B1F3A]">
                     {hp?.skillsSectionTitle || "Technical Expertise & Stack"}
                   </h2>
@@ -558,9 +541,6 @@ export default async function HomePage() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                 <div className="space-y-2">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-                    Awards &amp; Academic Honors
-                  </span>
                   <h2 className="font-display text-3xl font-bold text-[#0B1F3A]">
                     {hp?.recognitionSectionTitle || "Recognition & Academic Credentials"}
                   </h2>
@@ -584,7 +564,7 @@ export default async function HomePage() {
                     </div>
                     <div className="space-y-2">
                       <span className="inline-block text-xs font-semibold text-[#2563EB]">
-                        {cert.issuer} â€¢ {cert.issueDate}
+                        {cert.issuer} • {cert.issueDate}
                       </span>
                       <h3 className="font-display text-lg font-bold text-[#0B1F3A]">
                         {cert.title}
@@ -615,13 +595,13 @@ export default async function HomePage() {
                       </div>
                       <div className="space-y-2">
                         <span className="inline-block text-xs font-semibold text-[#2563EB]">
-                          Academic Recognition â€¢ {edu.yearLabel}
+                          Academic Recognition • {edu.yearLabel}
                         </span>
                         <h3 className="font-display text-lg font-bold text-[#0B1F3A]">
                           {edu.recognition}
                         </h3>
                         <p className="text-sm text-[#64748B]">
-                          {edu.degree} â€” {edu.institution}
+                          {edu.degree} — {edu.institution}
                         </p>
                         <Link
                           href="/education"
@@ -743,10 +723,10 @@ export default async function HomePage() {
                   key={t.id}
                   className="bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-card space-y-4"
                 >
-                  <p className="text-sm text-[#0B1F3A] leading-relaxed">â€œ{t.quote}â€</p>
+                  <p className="text-sm text-[#0B1F3A] leading-relaxed">“{t.quote}”</p>
                   <footer className="text-xs text-[#64748B]">
                     <span className="font-bold text-[#0B1F3A]">{t.authorName}</span>
-                    {t.authorRole ? ` â€” ${t.authorRole}` : ""}
+                    {t.authorRole ? ` — ${t.authorRole}` : ""}
                     {t.organization ? `, ${t.organization}` : ""}
                   </footer>
                 </blockquote>

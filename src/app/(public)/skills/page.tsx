@@ -1,4 +1,4 @@
-﻿import { DynamicIcon } from "@/components/DynamicIcon";
+import { DynamicIcon } from "@/components/DynamicIcon";
 import { getSkillsData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 
