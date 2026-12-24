@@ -1,4 +1,4 @@
-﻿import { getWebsiteSettings } from "@/lib/cms";
+import { getWebsiteSettings } from "@/lib/cms";
 
 export const revalidate = 300;
 

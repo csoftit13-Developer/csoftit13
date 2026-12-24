@@ -1,4 +1,4 @@
-﻿import { Briefcase, CheckCircle2, MapPin } from "lucide-react";
+import { Briefcase, CheckCircle2, MapPin } from "lucide-react";
 import { getExperiencesData } from "@/lib/cms";
 import { buildPageMetadata } from "@/lib/seo";
 

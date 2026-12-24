@@ -2,6 +2,26 @@ import { PrismaClient } from "@prisma/client";
 
 const prisma = new PrismaClient();
 
+async function refreshCopy() {
+  const hp = await prisma.homepageContent.findUnique({ where: { id: "default" } });
+  if (!hp) return;
+  const changes: [keyof typeof hp, string, string][] = [
+    ["heroHeadline", "Turning Ideas into", "I build web applications, databases and learning platforms."],
+    ["heroSubheadline", "a software developer and technology professional", "I'm Balwant Kaur Sundarani, a System Analyst cum Developer at GSFC University. I work mainly with .NET, PHP, SQL databases and Moodle."],
+    ["heroSupportingText", "Building scalable, practical", "CSoft IT Solutions is my personal brand for this work."],
+    ["introTitle", "Engineering Reliable Software", "What I work on"],
+    ["introBody", "With over 6 years", "Web applications in .NET and PHP, database design, Moodle setup and support, and AI integrations."],
+    ["servicesSectionTitle", "Digital Solutions & Engineering", "Services"],
+    ["contactCtaTitle", "Ready to Build", "Have a website or software project in mind?"],
+    ["contactCtaButtonLabel", "Start a Conversation", "Write to me"],
+  ];
+  const data: Record<string, string> = {};
+  for (const [field, oldText, newText] of changes) {
+    if (String(hp[field] ?? "").includes(oldText)) data[field as string] = newText;
+  }
+  if (Object.keys(data).length) await prisma.homepageContent.update({ where: { id: "default" }, data });
+}
+
 export async function runSeed() {
   // 1. Website Settings
   await prisma.websiteSettings.upsert({
@@ -36,10 +56,7 @@ export async function runSeed() {
   // 2. Homepage Content
   await prisma.homepageContent.upsert({
     where: { id: "default" },
-    update: {
-      portfolioSectionSubtitle:
-        "A focused collection of institutional LMS initiatives, custom academic & executive portfolio websites, and digital workflow systems.",
-    },
+    update: {},
     create: {
       id: "default",
       heroHeadline: "Turning Ideas into Digital Solutions.",
@@ -65,7 +82,7 @@ export async function runSeed() {
         "Moodle-based Learning Management System implemented for GSFC University to power digital learning and academic course delivery.",
       portfolioSectionTitle: "Selected Portfolio Projects",
       portfolioSectionSubtitle:
-        "A focused collection of institutional LMS initiatives, custom academic & executive portfolio websites, and digital workflow systems.",
+        "A focused collection of web platforms, institutional LMS initiatives, and digital workflow systems.",
       experienceSectionTitle: "Professional Experience",
       skillsSectionTitle: "Technical Expertise & Stack",
       recognitionSectionTitle: "Recognition & Academic Credentials",
@@ -91,6 +108,8 @@ export async function runSeed() {
       ],
     },
   });
+
+  await refreshCopy();
 
   // 3. About Content
   await prisma.aboutContent.upsert({
@@ -285,9 +304,9 @@ export async function runSeed() {
   const servicesData = [
     {
       slug: "web-development",
-      title: "Web Development & Portfolio Websites",
+      title: "Web Development",
       shortDescription:
-        "Custom, responsive websites, academic & executive portfolio platforms (with CMS), and full-stack web applications.",
+        "Custom, responsive websites and full-stack web applications engineered for performance, clarity, and reliability.",
       fullDescription:
         "Design and development of custom business websites, professional portfolios, institutional portals, and interactive web applications. Includes website redesigns, clean semantic HTML/CSS, responsive mobile-first layouts, and front-end/back-end performance optimization.",
       iconName: "Globe",
@@ -516,7 +535,7 @@ export async function runSeed() {
   for (const svc of servicesData) {
     await prisma.service.upsert({
       where: { slug: svc.slug },
-      update: svc.slug === "web-development" ? { title: svc.title, shortDescription: svc.shortDescription } : {},
+      update: {},
       create: { ...svc, isPublished: true },
     });
   }
@@ -643,39 +662,6 @@ export async function runSeed() {
       technologies: [".NET", "C#", "SQL Server", "Web Application", "Workflow Automation"],
       sortOrder: 3,
       categoryId: categoryMap["Enterprise Applications"],
-    },
-  });
-
-  await prisma.project.upsert({
-    where: { slug: "prof-anjali-diwan-academic-portfolio" },
-    update: {
-      liveUrl: "https://anjali-diwan-portfolio.vercel.app",
-      officialPageUrl: "https://gsfcu.gsfcuniversity.ac.in/DCSIT/Pages/FacultyProfile.aspx?id=129",
-      status: "Live",
-      isPublished: true,
-    },
-    create: {
-      slug: "prof-anjali-diwan-academic-portfolio",
-      title: "Prof. (Dr.) Anjali Diwan — Academic & Research Portfolio + CMS",
-      shortDescription:
-        "Full-stack academic, research, patents, and IEEE leadership portfolio with a dedicated Master Admin CMS built by CSoft IT Solutions.",
-      fullDescription:
-        "A complete, strict light-theme academic and research portfolio platform engineered by CSoft IT Solutions for Prof. (Dr.) Anjali Diwan (Dean & Professor, SoICT, GSFC University). Features searchable SCI/Scopus publications, granted patents, IEEE governance timeline, honors & awards, contact enquiry management, and a PostgreSQL-backed Master Admin CMS.",
-      overview:
-        "Designed and developed to showcase 22+ years of academic leadership, 19 patents, 76+ research publications, and IEEE governance in a fast, authoritative, Dean-level Royal Indigo & Academic Gold light theme.",
-      purpose:
-        "Demonstrate CSoft IT Solutions' capability to design, build, manage, and host custom personal & academic portfolio websites with full CMS control.",
-      roleAndContribution:
-        "End-to-end design, Next.js + Prisma + PostgreSQL architecture, custom academic crest branding, CMS implementation, and Vercel + Neon deployment by CSoft IT Solutions.",
-      status: "Live",
-      isFeatured: false,
-      isPublished: true,
-      officialPageUrl: "https://gsfcu.gsfcuniversity.ac.in/DCSIT/Pages/FacultyProfile.aspx?id=129",
-      liveUrl: "https://anjali-diwan-portfolio.vercel.app",
-      coverImageUrl: "/assets/illustrations/web-development.svg",
-      technologies: ["Next.js 15", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Master Admin CMS"],
-      sortOrder: 4,
-      categoryId: categoryMap["Web Development"],
     },
   });
 
