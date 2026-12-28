@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -87,7 +87,7 @@ export default async function HomePage() {
                 <div className="lg:col-span-6 space-y-6 animate-fade-up">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold tracking-wide text-[#2563EB]">
                     <span className="w-2 h-2 rounded-full bg-[#00D4FF]" />
-                    <span>{settings?.brandName || "CSoft IT Solutions"} â€¢ {settings?.taglineSecondary || "Design. Develop. Manage. Grow."}</span>
+                    <span>{settings?.brandName || "CSoft IT Solutions"} • {settings?.taglineSecondary || "Design. Develop. Manage. Grow."}</span>
                   </div>
 
                   <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-[#0B1F3A] leading-[1.12]">
@@ -261,7 +261,7 @@ export default async function HomePage() {
                   <div className="lg:col-span-6 space-y-5">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold text-[#2563EB]">
                       <GraduationCap className="w-4 h-4" />
-                      <span>Featured Institutional Project â€¢ {fp.launchDate || "September 3, 2026"}</span>
+                      <span>Featured Institutional Project • {fp.launchDate || "September 3, 2026"}</span>
                     </div>
                     <h2 className="font-display text-3xl font-bold text-[#0B1F3A]">
                       {fp.title}
@@ -584,7 +584,7 @@ export default async function HomePage() {
                     </div>
                     <div className="space-y-2">
                       <span className="inline-block text-xs font-semibold text-[#2563EB]">
-                        {cert.issuer} â€¢ {cert.issueDate}
+                        {cert.issuer} • {cert.issueDate}
                       </span>
                       <h3 className="font-display text-lg font-bold text-[#0B1F3A]">
                         {cert.title}
@@ -615,13 +615,13 @@ export default async function HomePage() {
                       </div>
                       <div className="space-y-2">
                         <span className="inline-block text-xs font-semibold text-[#2563EB]">
-                          Academic Recognition â€¢ {edu.yearLabel}
+                          Academic Recognition • {edu.yearLabel}
                         </span>
                         <h3 className="font-display text-lg font-bold text-[#0B1F3A]">
                           {edu.recognition}
                         </h3>
                         <p className="text-sm text-[#64748B]">
-                          {edu.degree} â€” {edu.institution}
+                          {edu.degree} — {edu.institution}
                         </p>
                         <Link
                           href="/education"
